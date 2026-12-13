@@ -80,7 +80,7 @@ from genfens import create_genfens_opening_book
 
 ## Basic configuration of the Client. These timeouts can be changed at will
 
-CLIENT_VERSION   = 53 # Client version to send to the Server
+CLIENT_VERSION   = 54 # Client version to send to the Server
 # 90s rides out shared-sqlite write-lock waits on the server (AtomicDB batch
 # jobs hold multi-second transactions; heartbeats were dying at 30s while the
 # server would have answered shortly after).
@@ -1655,6 +1655,14 @@ def get_version(program):
 
     # Try to execute the program from the command line
     # First with `--version`, and again with just `version`
+
+    # Free Pascal prints its version with -iV; neither generic probe works.
+    if os.path.basename(program).lower() in ('fpc', 'fpc.exe'):
+        process = Popen([program, '-iV'], stdout=PIPE, stderr=PIPE)
+        stdout = process.communicate()[0].decode('utf-8')
+        if process.returncode:
+            raise RuntimeError('Free Pascal version probe failed')
+        return re.search(r'\d+\.\d+(\.\d+)?', stdout).group()
 
     try:
         process = Popen([program, '--version'], stdout=PIPE, stderr=PIPE)

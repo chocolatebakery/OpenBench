@@ -1,7 +1,7 @@
 {
-    "client_version": 53,
-    "client_repo_url": "https://github.com/Belzedar94/OpenBench",
-    "client_repo_ref": "8ee1947dd38522a66f67644a5f8dcfbf1f512d9a",
+    "client_version": 54,
+    "client_repo_url": "https://github.com/chocolatebakery/OpenBench",
+    "client_repo_ref": "spell-runner",
     "use_cross_approval": false,
     "require_login_to_view": false,
     "require_manual_registration": false,
@@ -57,6 +57,7 @@
         "Terachess-Stockfish",
         "3Check-Stockfish",
         "Crazyhouse-Stockfish",
-        "TaikyokuShogi-Stockfish"
+        "TaikyokuShogi-Stockfish",
+        "Booot-Atomic"
     ]
 }

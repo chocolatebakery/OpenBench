@@ -1,0 +1,24 @@
+{
+  "private": false,
+  "nps": 1000000,
+  "source": "https://github.com/chocolatebakery/Booot-chess-engine",
+  "build": {
+    "path": "",
+    "compilers": ["fpc>=3.2.2"],
+    "cpuflags": [],
+    "systems": ["Windows"]
+  },
+  "test_presets": {"default": {}},
+  "tune_presets": {"default": {}},
+  "datagen_presets": {
+    "default": {
+      "dev_branch": "master",
+      "both_bench": 197326,
+      "book_name": "NONE",
+      "win_adj": "None",
+      "draw_adj": "None",
+      "syzygy_wdl": "DISABLED",
+      "syzygy_adj": "DISABLED"
+    }
+  }
+}
