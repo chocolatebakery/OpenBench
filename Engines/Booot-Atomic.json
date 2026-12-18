@@ -6,7 +6,7 @@
     "path": "",
     "compilers": ["fpc>=3.2.2"],
     "cpuflags": [],
-    "systems": ["Windows"]
+    "systems": ["Windows", "Linux"]
   },
   "test_presets": {"default": {}},
   "tune_presets": {"default": {}},
