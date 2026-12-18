@@ -1,0 +1,37 @@
+#!/bin/sh
+# Build the immutable Booot DATAGEN revision used by campaign #5 on Linux.
+# Free Pascal searches case-sensitive paths on Linux; the original Windows
+# revision refers to three units with different capitalization.  Put aliases
+# in a temporary include directory, without changing the engine source tree.
+set -eu
+
+real_fpc=/usr/bin/fpc
+
+if [ ! -f booot_atomic.dpr ] || ! [ -f uBenchmark.pas ] || ! [ -f uUci.pas ]; then
+    exec "$real_fpc" "$@"
+fi
+
+# Do not apply this compatibility shim to another revision or engine.
+if ! sha256sum --status -c <<'CHECKSUMS'
+2183b741c93e69c8a4adbcc51981aa1a386839c806beb27329dd6ac446a45b64  booot_atomic.dpr
+35b293710bd9139ce3a2667fb7a0af389360c9cbace501cd58be7d863e44820f  uUci.pas
+f9d56c497e3d575ae9a2c817dd0a0503b7c79e93e717901d803d5c7f7d992eb7  uEval.pas
+306e1695a5d235b3499652f8b8c3460bdd9f14fafb38b9dc50d98e65ff423265  uBenchmark.pas
+CHECKSUMS
+then
+    exec "$real_fpc" "$@"
+fi
+
+alias_dir=$(mktemp -d "${TMPDIR:-/tmp}/booot-fpc-legacy.XXXXXXXXXX")
+trap 'rm -rf -- "$alias_dir"' EXIT HUP INT TERM
+ln -s "$PWD/uBenchmark.pas" "$alias_dir/Ubenchmark.pas"
+ln -s "$PWD/uSearch.pas" "$alias_dir/usearch.pas"
+ln -s "$PWD/uHash.pas" "$alias_dir/uhash.pas"
+
+# FPC on Arch may need GCC's runtime directory for crtbeginS.o / crtendS.o.
+gcc_crt=$(gcc -print-file-name=crtbeginS.o 2>/dev/null || true)
+if [ -f "$gcc_crt" ]; then
+    "$real_fpc" "-Fu$alias_dir" "-Fl$(dirname "$gcc_crt")" "$@"
+else
+    "$real_fpc" "-Fu$alias_dir" "$@"
+fi
