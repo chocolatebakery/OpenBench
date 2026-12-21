@@ -131,11 +131,12 @@ def parse_arguments():
 
     # We can use ENV variables for the Username, Passwords, and Servers
     req_user   = 'OPENBENCH_USERNAME' not in os.environ
-    req_pass   = 'OPENBENCH_PASSWORD' not in os.environ
+    pass_file  = os.environ.get('OPENBENCH_PASSWORD_FILE')
+    req_pass   = 'OPENBENCH_PASSWORD' not in os.environ and not pass_file
     req_server = 'OPENBENCH_SERVER'   not in os.environ
 
     help_user   = 'Username. May also be provided via OPENBENCH_USERNAME environment variable'
-    help_pass   = 'Password. May also be provided via OPENBENCH_PASSWORD environment variable'
+    help_pass   = 'Password. Also accepts OPENBENCH_PASSWORD or OPENBENCH_PASSWORD_FILE'
     help_server = 'Server URL. May also be provided via OPENBENCH_SERVER environment variable'
 
     # Pretty formatting
@@ -156,7 +157,17 @@ def parse_arguments():
     # Replace with ENV variables if needed
     args, unknown = p.parse_known_args()
     args.username = args.username if args.username else os.environ['OPENBENCH_USERNAME']
-    args.password = args.password if args.password else os.environ['OPENBENCH_PASSWORD']
+    if not args.password:
+        if pass_file:
+            try:
+                with open(pass_file, encoding='utf-8') as credential:
+                    args.password = credential.read().rstrip('\r\n')
+            except OSError as error:
+                p.error('Cannot read OPENBENCH_PASSWORD_FILE: %s' % error)
+            if not args.password:
+                p.error('Empty OPENBENCH_PASSWORD_FILE')
+        else:
+            args.password = os.environ['OPENBENCH_PASSWORD']
     args.server   = args.server   if args.server   else os.environ['OPENBENCH_SERVER'  ]
 
     return args

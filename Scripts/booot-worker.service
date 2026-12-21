@@ -1,0 +1,30 @@
+[Unit]
+Description=Booot OpenBench worker
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+User=booot-worker
+Group=booot-worker
+WorkingDirectory=/var/lib/booot-worker/Client
+Environment=HOME=/var/lib/booot-worker
+Environment=PATH=/var/lib/booot-worker/Client/compat/legacy-booot:/usr/local/bin:/usr/bin
+Environment=OPENBENCH_SERVER=https://booot-bench.duckdns.org
+Environment=OPENBENCH_BUILD_JOBS=2
+EnvironmentFile=/etc/booot-worker/worker.conf
+LoadCredential=password:/etc/booot-worker/password
+Environment=OPENBENCH_PASSWORD_FILE=%d/password
+ExecStart=/usr/bin/python3 -u client.py -T ${WORKER_THREADS} -N 1 -I ${WORKER_NAME} --focus Booot-Atomic
+Restart=always
+RestartSec=30s
+Nice=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/booot-worker
+
+[Install]
+WantedBy=multi-user.target
