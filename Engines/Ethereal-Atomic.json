@@ -1,0 +1,57 @@
+{
+  "private": false,
+  "nps": 2950000,
+  "source": "https://github.com/chocolatebakery/Ethereal",
+  "build": {
+    "path": "src",
+    "compilers": ["clang", "gcc"],
+    "cpuflags": ["AVX2", "POPCNT"],
+    "systems": ["Windows", "Linux"]
+  },
+  "test_presets": {
+    "default": {
+      "base_branch": "atomic",
+      "both_options": "Threads=1 Hash=16",
+      "both_time_control": "10.0+0.1",
+      "book_name": "ATOMICDB_1102_val.epd",
+      "test_bounds": "[0.00, 5.00]",
+      "test_confidence": "[0.05, 0.05]",
+      "win_adj": "None",
+      "draw_adj": "movenumber=60 movecount=8 score=8",
+      "workload_size": 16,
+      "syzygy_wdl": "DISABLED",
+      "syzygy_adj": "DISABLED"
+    },
+    "STC": {},
+    "LTC": {
+      "both_options": "Threads=1 Hash=64",
+      "both_time_control": "40.0+0.4",
+      "workload_size": 8
+    }
+  },
+  "tune_presets": {
+    "default": {
+      "dev_options": "Threads=1 Hash=16",
+      "dev_time_control": "10.0+0.1",
+      "book_name": "ATOMICDB_1102_val.epd",
+      "win_adj": "None",
+      "draw_adj": "movenumber=60 movecount=8 score=8",
+      "syzygy_wdl": "DISABLED",
+      "syzygy_adj": "DISABLED"
+    }
+  },
+  "datagen_presets": {
+    "default": {
+      "dev_branch": "atomic",
+      "book_name": "NONE",
+      "datagen_command": "atomic_datagen seed {SEED} count {COUNT} out \"{OUT}\" threads {THREADS} network \"{NETWORK}\" network_sha256 {NETWORK_SHA256} book {BOOK} book_sha256 {BOOK_SHA256} producer_sha256 {PRODUCER_SHA256} soft_nodes 5000 nodes 20000",
+      "win_adj": "None",
+      "draw_adj": "None",
+      "syzygy_wdl": "DISABLED",
+      "syzygy_adj": "DISABLED"
+    },
+    "Adversarial": {
+      "datagen_command": "atomic_datagen seed {SEED} count {COUNT} out \"{OUT}\" threads {THREADS} network \"{NETWORK}\" network_sha256 {NETWORK_SHA256} book {BOOK} book_sha256 {BOOK_SHA256} producer_sha256 {PRODUCER_SHA256} soft_nodes 5000 nodes 20000 opponent \"Opponents/opponent\" opponent_nodes 5000 opponent_options \"UCI_Variant=atomic;Hash=16\""
+    }
+  }
+}

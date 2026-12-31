@@ -1,5 +1,5 @@
 {
-    "client_version": 55,
+    "client_version": 56,
     "client_repo_url": "https://github.com/chocolatebakery/OpenBench",
     "client_repo_ref": "spell-runner",
     "use_cross_approval": false,
@@ -50,6 +50,7 @@
     ],
     "engines": [
         "Booot-Atomic",
+        "Ethereal-Atomic",
         "MultiVariant-Stockfish",
         "Fairy-Stockfish"
     ]

@@ -80,7 +80,7 @@ from genfens import create_genfens_opening_book
 
 ## Basic configuration of the Client. These timeouts can be changed at will
 
-CLIENT_VERSION   = 55 # Client version to send to the Server
+CLIENT_VERSION   = 56 # Client version to send to the Server
 # 90s rides out shared-sqlite write-lock waits on the server (AtomicDB batch
 # jobs hold multi-second transactions; heartbeats were dying at 30s while the
 # server would have answered shortly after).
@@ -763,6 +763,7 @@ VARIANTS = {
 # engine's registered variant instead.
 ENGINE_VARIANTS = {
     'BOOOT-ATOMIC': ('cutechess', 'atomic'),
+    'ETHEREAL-ATOMIC': ('cutechess', 'atomic'),
     'MULTIVARIANT-STOCKFISH': ('cutechess', 'atomic'),
     'FAIRY-STOCKFISH': ('cutechess', 'atomic'),
     '3CHECK-STOCKFISH'                   : ('cutechess'      , '3check'     ),
