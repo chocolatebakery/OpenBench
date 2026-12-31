@@ -43,6 +43,7 @@ from OpenBench.workloads.verify_workload import verify_workload
 from OpenBench.workloads.view_workload import view_workload
 
 from OpenBench.config import OPENBENCH_CONFIG, OPENBENCH_STATIC_VERSION
+from django.conf import settings
 from OpenSite.settings import PROJECT_PATH
 
 from OpenBench.models import *
@@ -115,7 +116,7 @@ def render(request, template, content={}, always_allow=False, error=None, warnin
 
     data = content.copy()
     data.update({ 'config' : OPENBENCH_CONFIG })
-    data.update({ 'static_version' : OPENBENCH_STATIC_VERSION })
+    data.update({ 'static_version' : OPENBENCH_STATIC_VERSION, 'atomicdb_web' : settings.ATOMICDB_WEB_ENABLED })
 
     if OPENBENCH_CONFIG['require_login_to_view']:
         if not request.user.is_authenticated and not always_allow:
@@ -549,11 +550,12 @@ def machines(request, machineid=None):
     if machineid == None:
         import datetime as _dt
         from django.utils import timezone as _tz
-        from atomicdb.models import WorkerPing
+        if settings.ATOMICDB_WEB_ENABLED:
+            from atomicdb.models import WorkerPing
         cutoff = _tz.now() - _dt.timedelta(minutes=5)
         data = {
             'machines'       : OpenBench.utils.getRecentMachines(),
-            'atomic_workers' : WorkerPing.objects.filter(last_seen__gte=cutoff),
+            'atomic_workers' : WorkerPing.objects.filter(last_seen__gte=cutoff) if settings.ATOMICDB_WEB_ENABLED else [],
         }
         return render(request, 'machines.html', data)
 

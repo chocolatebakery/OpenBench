@@ -34,6 +34,9 @@ DEBUG = os.environ.get('OPENBENCH_DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = ['*']
 
+# Keep migrations and shared static assets available on testing-only servers.
+ATOMICDB_WEB_ENABLED = os.environ.get('OPENBENCH_ATOMICDB_WEB', '1').lower() not in ('0', 'false', 'off')
+
 # Django's stock logging sends unhandled view exceptions to django.request, and
 # its console handler is gated on require_debug_true. In production that leaves
 # mail_admins as the only handler, and with no mail backend configured a 500 is
