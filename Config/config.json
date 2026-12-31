@@ -1,5 +1,5 @@
 {
-    "client_version": 54,
+    "client_version": 55,
     "client_repo_url": "https://github.com/chocolatebakery/OpenBench",
     "client_repo_ref": "spell-runner",
     "use_cross_approval": false,
@@ -49,15 +49,8 @@
         "CRAZYHOUSE_openings.epd"
     ],
     "engines": [
-        "Spell-Stockfish",
-        "Atomic-Stockfish",
-        "Alice-Stockfish",
-        "Fairy-Stockfish-Atomic-Baseline",
-        "Horde-Stockfish",
-        "Terachess-Stockfish",
-        "3Check-Stockfish",
-        "Crazyhouse-Stockfish",
-        "TaikyokuShogi-Stockfish",
-        "Booot-Atomic"
+        "Booot-Atomic",
+        "MultiVariant-Stockfish",
+        "Fairy-Stockfish"
     ]
 }

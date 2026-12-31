@@ -393,6 +393,37 @@ def download_network(server, username, password, engine, net_name, net_sha, net_
         os.remove(net_path)
         raise OpenBenchCorruptedNetworkException('Invalid SHA for %s' % (net_name))
 
+def stockfish_atomic_build(engine, command, folder):
+    # Both upstream Makefiles default to help. Build the AVX2 executable
+    # directly, without PGO or an unverified download from a make target.
+    if engine not in ('MultiVariant-Stockfish', 'Fairy-Stockfish'):
+        return
+    if platform.system() == 'Windows':
+        command[0] = shutil.which('mingw32-make') or 'make'
+        command.append('COMP=mingw')
+    if command[1] == '-j':
+        command[1] = '-j4'
+    command.extend(['all', 'ARCH=x86-64-avx2'])
+    if engine == 'Fairy-Stockfish':
+        command.append('nnue=no')
+        return
+
+    # ddugovic 8a59ec98 requires its chess net for compilation and bench.
+    # Atomic match presets explicitly select classical evaluation.
+    digest = 'c38c3d8d3920e1a43719faa4bfe3dc573f7db35338d2546f17652cfce5f84ade'
+    name = 'nn-' + digest[:12] + '.nnue'
+    url = 'https://raw.githubusercontent.com/official-stockfish/networks/master/' + name
+    try:
+        response = requests.get(url, timeout=120)
+        response.raise_for_status()
+        if hashlib.sha256(response.content).hexdigest() != digest:
+            raise ValueError('Stockfish network SHA-256 mismatch')
+        with open(os.path.join(folder, name), 'wb') as target:
+            target.write(response.content)
+    except (requests.RequestException, OSError, ValueError) as error:
+        raise OpenBenchBuildFailedException('Cannot prepare MultiVariant bench', str(error))
+
+
 def download_public_engine(
     engine,
     net_path,
@@ -443,6 +474,8 @@ def download_public_engine(
             build_role,
             datagen_provenance,
         )
+
+        stockfish_atomic_build(engine, make_cmd, make_path)
 
         # Build the engine, which will produce a binary to bin_path, to be moved after
         process     = subprocess.Popen(make_cmd, cwd=make_path, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

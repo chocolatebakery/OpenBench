@@ -8,7 +8,20 @@
     "cpuflags": [],
     "systems": ["Windows", "Linux"]
   },
-  "test_presets": {"default": {}},
+  "test_presets": {
+    "default": {
+      "base_branch": "788b7331ffd0e0931ea0538d897e1415b56138d7",
+      "dev_branch": "788b7331ffd0e0931ea0538d897e1415b56138d7",
+      "both_bench": 1163323,
+      "both_network": "gen01_v00",
+      "both_options": "Threads=1 Hash=16",
+      "both_time_control": "40+0.8",
+      "book_name": "ATOMICDB_1102_val.epd",
+      "workload_size": 3,
+      "syzygy_wdl": "DISABLED",
+      "syzygy_adj": "DISABLED"
+    }
+  },
   "tune_presets": {"default": {}},
   "datagen_presets": {
     "default": {
