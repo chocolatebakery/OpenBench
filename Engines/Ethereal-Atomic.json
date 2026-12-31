@@ -10,7 +10,7 @@
   },
   "test_presets": {
     "default": {
-      "base_branch": "atomic",
+      "base_branch": "master",
       "both_options": "Threads=1 Hash=16",
       "both_time_control": "10.0+0.1",
       "book_name": "ATOMICDB_1102_val.epd",
@@ -42,7 +42,7 @@
   },
   "datagen_presets": {
     "default": {
-      "dev_branch": "atomic",
+      "dev_branch": "master",
       "book_name": "NONE",
       "datagen_command": "atomic_datagen seed {SEED} count {COUNT} out \"{OUT}\" threads {THREADS} network \"{NETWORK}\" network_sha256 {NETWORK_SHA256} book {BOOK} book_sha256 {BOOK_SHA256} producer_sha256 {PRODUCER_SHA256} soft_nodes 5000 nodes 20000",
       "win_adj": "None",
